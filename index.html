@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mampir Studio — Jasa Website UMKM</title>
-<meta name="description" content="Preview landing page Mampir Studio untuk build di Canva Website (WebDev A, Kelompok 2).">
+<meta name="description" content="Mampir Studio: jasa pembuatan web profil, web katalog, dan toko online untuk UMKM. Tugas Web Development, Bisnis Digital UNJ (WebDev A, Kelompok 2).">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,8 @@
      ================================================================ */
   const WA_NUMBER = "62XXXXXXXXXX";
 </script>
-<!-- v10 = v9 content, unslopped: warung-signboard direction. Anton + Work Sans, awning stripe as the only divider, flat surfaces instead of hairline cards, orange on 4 buttons not 6. Screenshots in screenshots/ are the reference for the Canva build, not these comments. -->
+<!-- Mampir Studio landing page. One self-contained file: images, icons and the
+     awning pattern are inlined, so there are no asset files to host. -->
 <style>
   /* v10: warung signboard. Signature move = the awning stripe divides the page.
      Black/white do the work; orange #FF7A1A marks the WhatsApp action you most want tapped. */
@@ -64,8 +65,6 @@
   .sub { margin-top: var(--space-md); }
   .small, .fineprint, .promo-note, .meta { font-size: var(--text-body); color: var(--muted); }
 
-  /* Canva mapping tag (build note, not page copy) */
-  .canva-tag { position: absolute; top: var(--space-2xs); right: var(--space-2xs); z-index: 10; font: 400 11px/1 ui-monospace, monospace; color: var(--black); background: var(--white); border: 1px dashed var(--black); border-radius: 4px; padding: 5px 7px; display: none; }
 
   /* Buttons */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); width: 100%; min-height: 56px; padding: var(--space-xs) var(--space-lg); border-radius: var(--r-btn); font: 600 var(--text-body)/1.2 var(--sans); letter-spacing: -0.01em; text-decoration: none; background: var(--action); color: var(--black); border: 1px solid var(--black); touch-action: manipulation; cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out; }
@@ -161,7 +160,6 @@
   .data p:nth-child(3) { font-weight: 700; margin-top: var(--space-md); color: #B5B5B5; }
 
   @media (min-width: 720px) {
-    .canva-tag { display: block; }
     .hero { text-align: center; }
     .hero h1 { max-width: 18ch; margin-inline: auto; }
     .hero .lead { margin-inline: auto; }
@@ -182,9 +180,7 @@
 </head>
 <body>
 
-<!-- 1 · Header (CEO). Awning is part of this section in Canva: upload assets/awning.svg full width at the top. -->
 <header class="site-header">
-  <span class="canva-tag" aria-hidden="true" style="top:calc(100% + 6px)">Canva section 1 · Header</span>
   <div class="wrap">
     <div class="brand">
       <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' width='200' height='200' role='img' aria-label='Mampir Studio'%3E
@@ -207,7 +203,6 @@
 
 <!-- 2 · Hero (PM) -->
 <section class="sec hero">
-  <span class="canva-tag" aria-hidden="true" style="top:34px">Canva section 2 · Hero</span>
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow">Jasa website untuk UMKM · oleh mahasiswa Bisnis Digital UNJ</p>
@@ -232,7 +227,6 @@
 
 <!-- 3 · Marketplace strip (PM, OPTIONAL: cut first). Navy band. -->
 <section class="sec strip">
-  <span class="canva-tag" aria-hidden="true">Canva section 3 · Marketplace (opsional)</span>
   <div class="wrap strip-grid">
     <h2 class="h-section">Tetap jualan di marketplace. Tambah satu link milikmu sendiri.</h2>
     <p>Sepanjang 2026, Shopee, Tokopedia, dan TikTok Shop menaikkan biaya untuk penjual. Untuk produk murah, total potongan bisa <strong>lebih dari 30%</strong> (Katadata, Mei 2026). Website sendiri jadi tempat pelanggan yang sudah kenal untuk pesan ulang lewat WhatsApp, tanpa potongan per pesanan.</p>
@@ -241,7 +235,6 @@
 
 <!-- 5 · Promo BISDIG (SE). Tint background, white coupon. -->
 <section class="sec promo">
-  <span class="canva-tag" aria-hidden="true">Canva section 4 · Promo BISDIG</span>
   <div class="wrap">
     <div class="coupon">
       <p class="promo-label">Promo mahasiswa</p>
@@ -260,7 +253,6 @@
 
 <!-- 4 · Paket & Harga (PM) -->
 <section class="sec" id="paket" style="scroll-margin-top:16px">
-  <span class="canva-tag" aria-hidden="true">Canva section 5 · Paket &amp; Harga</span>
   <div class="wrap">
     <div class="paket-head">
       <h2 class="h-section">Pilih paket sesuai tahap usahamu</h2>
@@ -322,9 +314,7 @@
 </section>
 
 
-<!-- 6 · 3 langkah (UI/UX). In Canva: 3 orange circles with numbers, joined by a navy line. -->
 <section class="sec langkah" id="langkah" style="scroll-margin-top:16px">
-  <span class="canva-tag" aria-hidden="true">Canva section 6 · 3 Langkah</span>
   <div class="wrap">
     <h2 class="h-section">Pesan dalam 3 langkah mudah</h2>
     <ol class="steps">
@@ -356,7 +346,6 @@
 
 <!-- 8 · Closing CTA (SE places, UI/UX styles as navy band). Second and last awning. -->
 <section class="sec cta">
-  <span class="canva-tag" aria-hidden="true">Canva section 7 · Closing CTA</span>
   <div class="wrap">
     <h2>Usahamu sudah jalan. Sekarang kasih pembeli satu link untuk mampir.</h2>
     <a class="btn" data-wa="1" data-wa-text="Halo%20Mampir%20Studio%2C%20saya%20mau%20konsultasi%20soal%20website%20untuk%20usaha%20saya." href="#langkah"><svg viewBox="0 0 48 48" fill="none" stroke="#000000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6a17 17 0 0 0-14.6 25.7L7 41l9.6-2.4A17 17 0 1 0 24 6z"/><path d="M16.5 24l5 5 10-10"/></svg>Chat via WhatsApp</a>
@@ -366,9 +355,7 @@
 
 </main>
 
-<!-- 9 · Footer: DATA EVALUASI (CEO). Must be the LAST section, directly above Canva's "Designed with Canva" footer. -->
 <footer class="footer" style="position:relative">
-  <span class="canva-tag" aria-hidden="true">Canva section 8 · Footer data</span>
   <div class="wrap">
     <p class="meta small">Mampir Studio · Proyek mata kuliah Web Development, Bisnis Digital UNJ</p>
     <div class="data">
