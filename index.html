@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mampir Studio — Jasa Website UMKM</title>
+<meta name="description" content="Preview landing page Mampir Studio untuk build di Canva Website (WebDev A, Kelompok 2).">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+  /* ================================================================
+     GANTI NOMOR DI SINI SAJA (satu tempat untuk semua tombol WA).
+     Format: kode negara 62, tanpa "+", tanpa 0 di depan, tanpa spasi.
+     Contoh: 0812-3456-7890 -> "6281234567890"
+     ================================================================ */
+  const WA_NUMBER = "62XXXXXXXXXX";
+</script>
+<!-- v10 = v9 content, unslopped: warung-signboard direction. Anton + Work Sans, awning stripe as the only divider, flat surfaces instead of hairline cards, orange on 4 buttons not 6. Screenshots in screenshots/ are the reference for the Canva build, not these comments. -->
+<style>
+  /* v10: warung signboard. Signature move = the awning stripe divides the page.
+     Black/white do the work; orange #FF7A1A marks the WhatsApp action you most want tapped. */
+  :root {
+    --black: #000000; --white: #FFFFFF;
+    --muted: #4A4A4A;           /* small text, 9.4:1 on white */
+    --surface: #F2F2F2;         /* flat panel, replaces bordered card */
+    --rule: #333333;            /* one functional rule, in the footer only */
+    --action: #FF7A1A;          /* order buttons only */
+
+    --space-3xs: 4px; --space-2xs: 8px; --space-xs: 12px; --space-sm: 16px; --space-md: 24px;
+    --space-lg: 32px; --space-xl: 48px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 128px;
+
+    --text-meta: 0.875rem; --text-body: 1rem; --text-lead: 1.25rem; --text-title: 1.5rem;
+    --text-section: clamp(2.25rem, 4.8vw, 3.75rem); --text-display: clamp(3rem, 7.6vw, 6.5rem);
+
+    --r-card: 16px; --r-btn: 999px;
+    --sec-pad: var(--space-3xl);
+    --display: "Anton", "Archivo Black", sans-serif;
+    --sans: "Work Sans", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--white); color: var(--black); font: 400 var(--text-body)/1.5 var(--sans); letter-spacing: -0.02em; overflow-x: hidden; }
+  img, svg { display: block; max-width: 100%; }
+  img { height: auto; }
+  h1, h2, h3, p, ul, ol { margin: 0; }
+  h1, h2, h3 { text-wrap: balance; font-weight: 700; }
+  h1, h2, .price, .num, .brand-name { font-family: var(--display); font-weight: 400; }
+  p, li span { text-wrap: pretty; }
+  ul, ol { padding: 0; list-style: none; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
+  .footer :focus-visible, .card--hl :focus-visible { outline-color: var(--white); }
+
+  .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 max(var(--space-md), env(safe-area-inset-right)) 0 max(var(--space-md), env(safe-area-inset-left)); }
+  .sec { position: relative; padding: var(--sec-pad) 0; }
+  .sec + .sec { padding-top: 0; }
+  .sec + .sec::before { content: ""; display: block; height: 16px; margin-bottom: var(--sec-pad); background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16' viewBox='0 0 40 16'%3E%3Cpath d='M0 0H20V8A10 10 0 0 1 0 8Z' fill='%23000000'/%3E%3Cpath d='M20 0H40V8A10 10 0 0 1 20 8Z' fill='%23FFFFFF'/%3E%3Cpath d='M0 0H40V2H0Z' fill='%23000000'/%3E%3C/svg%3E") 0 0 / 40px 16px round; }
+  .h-section { font-size: var(--text-section); line-height: 1; letter-spacing: -0.01em; }
+  .eyebrow, .promo-label { font-size: var(--text-meta); font-weight: 600; color: var(--muted); }
+  .ribbon { font-size: var(--text-meta); font-weight: 700; }
+  .sub, .lead { color: var(--muted); font-size: var(--text-lead); max-width: 52ch; }
+  .sub { margin-top: var(--space-md); }
+  .small, .fineprint, .promo-note, .meta { font-size: var(--text-body); color: var(--muted); }
+
+  /* Canva mapping tag (build note, not page copy) */
+  .canva-tag { position: absolute; top: var(--space-2xs); right: var(--space-2xs); z-index: 10; font: 400 11px/1 ui-monospace, monospace; color: var(--black); background: var(--white); border: 1px dashed var(--black); border-radius: 4px; padding: 5px 7px; display: none; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); width: 100%; min-height: 56px; padding: var(--space-xs) var(--space-lg); border-radius: var(--r-btn); font: 600 var(--text-body)/1.2 var(--sans); letter-spacing: -0.01em; text-decoration: none; background: var(--action); color: var(--black); border: 1px solid var(--black); touch-action: manipulation; cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn--ghost, .card:not(.card--hl) .btn { background: transparent; }
+  @media (hover: hover) { .btn:hover { background: var(--black); color: var(--white); } .btn:hover svg { stroke: var(--white); } .btn--ghost:hover { background: var(--black); color: var(--white); } }
+  .btn:active { transform: scale(0.98); }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
+
+  /* 1 Header */
+  .site-header { position: relative; }
+  .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2xs) var(--space-md); padding-top: var(--space-md); padding-bottom: var(--space-md); }
+  .brand { display: flex; align-items: center; gap: var(--space-xs); }
+  .brand img { width: 32px; height: 32px; }
+  .brand-name { font-size: 1.75rem; letter-spacing: 0; line-height: 1; white-space: nowrap; color: var(--muted); }
+  .brand-name b { font-weight: 400; color: var(--black); }
+  .slogan { font-weight: 600; }
+
+  /* 2 Hero: centered display headline, storefront image below */
+  .hero { padding: var(--space-xl) 0 var(--space-2xl); text-align: left; }
+  .hero-grid { display: block; }
+  .hero h1 { font-size: var(--text-display); line-height: 0.95; letter-spacing: -0.01em; margin: var(--space-md) 0 var(--space-lg); max-width: none; }
+  .lead { margin: 0; }
+  .hero-actions { display: grid; gap: var(--space-xs); margin: var(--space-lg) auto 0; max-width: 520px; }
+  .usp { display: grid; gap: var(--space-lg); margin: var(--space-2xl) auto 0; text-align: left; max-width: 1000px; }
+  .usp li { display: grid; grid-template-columns: 32px 1fr; gap: var(--space-xs); align-items: start; }
+  .usp img { width: 32px; height: 32px; }
+  .usp b { display: block; font-weight: 600; margin-bottom: var(--space-3xs); }
+  .usp span { color: var(--muted); }
+  .store { margin: var(--space-2xl) auto 0; max-width: 720px; background: var(--black); border-radius: var(--r-card); overflow: hidden; }
+  .store .awning { height: 56px; background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='56' viewBox='0 0 80 56'%3E%3Cpath d='M0 0H40V36A20 20 0 0 1 0 36Z' fill='%23000000'/%3E%3Cpath d='M40 0H80V36A20 20 0 0 1 40 36Z' fill='%23FFFFFF' stroke='%23000000' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 80px 56px round; background-color: var(--white); }
+  .store-link { display: block; }
+  .store img { width: 70%; max-width: 360px; margin: var(--space-lg) auto var(--space-xl); }
+
+  /* 3 Statement strip (optional): centered introductory statement */
+  .strip { text-align: center; }
+  .strip-grid { display: grid; gap: var(--space-md); justify-items: center; }
+  .strip .h-section { max-width: 18ch; }
+  .strip p { color: var(--muted); font-size: var(--text-lead); max-width: 60ch; }
+  .strip strong { color: var(--black); font-weight: 700; }
+
+  /* 4 Promo */
+  .coupon { max-width: 820px; margin: 0 auto; border: 1px dashed var(--black); border-radius: var(--r-card); padding: var(--space-xl) var(--space-md); }
+  .promo-label { color: var(--muted); }
+  .coupon h2 { margin-top: var(--space-sm); font-size: clamp(1.875rem, 3.8vw, 3rem); line-height: 1; letter-spacing: -0.01em; }
+  .coupon .body { margin-top: var(--space-sm); color: var(--muted); }
+  .promo-list { margin: var(--space-lg) 0; font-variant-numeric: tabular-nums; }
+  .promo-list { display: grid; gap: var(--space-md); }
+  .promo-list li { display: grid; gap: 2px; }
+  .promo-list .pn { font-weight: 600; }
+  .promo-list .was { color: var(--muted); text-decoration: line-through; }
+  .promo-list .pp strong { font-weight: 700; font-size: var(--text-lead); }
+  .promo-list .ps { color: var(--muted); }
+  .coupon .btn { max-width: 360px; }
+  .promo-note { margin-top: var(--space-sm); }
+
+  /* 5 Paket */
+  .cards { display: grid; gap: var(--space-md); margin-top: var(--space-xl); }
+  .card { position: relative; display: flex; flex-direction: column; background: var(--surface); color: var(--black); border-radius: var(--r-card); padding: var(--space-lg) var(--space-md) var(--space-md); }
+  .card h3 { font-size: var(--text-title); letter-spacing: -0.02em; line-height: 1.1; }
+  .card .fit { margin-top: var(--space-2xs); color: var(--muted); min-height: 3em; }
+  .price { font-size: clamp(2.5rem, 3.8vw, 3.25rem); line-height: 1; letter-spacing: -0.01em; margin: var(--space-lg) 0; font-variant-numeric: tabular-nums; }
+  .price .cur { font-size: 0.45em; vertical-align: 0.9em; margin-right: 4px; letter-spacing: 0; }
+  .feat { display: grid; gap: var(--space-xs); flex: 1; align-content: start; padding-top: var(--space-md); margin-bottom: var(--space-lg); }
+  .feat li { display: grid; grid-template-columns: 20px 1fr; gap: var(--space-2xs); }
+  .feat svg { width: 18px; height: 18px; margin-top: 3px; }
+  .card:not(:first-child) .feat li:first-child span { font-weight: 600; }
+  .renew { margin-top: var(--space-sm); text-align: center; color: var(--muted); font-size: var(--text-body); line-height: 1.5; }
+  .card--hl { background: var(--black); color: var(--white); border-radius: var(--r-card); }
+  .card--hl .fit, .card--hl .renew { color: #C7C7C7; }
+  .ribbon { position: absolute; top: 0; left: var(--space-md); transform: translateY(-50%); margin: 0; padding: 7px 14px; background: var(--white); color: var(--black); border: 1px solid var(--black); border-radius: var(--r-btn); white-space: nowrap; }
+  .fineprint { margin-top: var(--space-xl); max-width: 80ch; }
+
+  /* 6 Langkah: metadata rows */
+  .steps { display: grid; gap: var(--space-xl); margin-top: var(--space-xl); }
+  .step { display: grid; gap: var(--space-2xs); align-content: start; }
+  .num { display: block; font-size: 3rem; line-height: 1; }
+  .step h3 { font-size: var(--text-title); letter-spacing: -0.02em; line-height: 1.1; margin-top: var(--space-2xs); }
+  .step p { color: var(--muted); max-width: 40ch; }
+
+  /* 7 Closing CTA */
+  .cta { text-align: center; }
+  .cta h2 { font-size: var(--text-section); line-height: 1; letter-spacing: -0.01em; max-width: 16ch; margin: 0 auto var(--space-lg); }
+  .cta .btn { max-width: 380px; }
+  .cta p { margin-top: var(--space-sm); color: var(--muted); }
+
+  /* 8 Footer: dark */
+  .footer { background: var(--black); color: var(--white); padding: var(--space-3xl) 0 var(--space-xl); }
+  .footer .meta { color: #B5B5B5; margin-bottom: var(--space-md); padding-bottom: var(--space-md); border-bottom: 1px solid var(--rule); }
+  .data { line-height: 1.7; overflow-wrap: anywhere; }
+  .data p { white-space: pre-wrap; color: #E5E5E5; }
+  .data p:first-child { font-family: var(--display); font-size: 1.75rem; letter-spacing: 0; color: var(--white); margin-bottom: var(--space-sm); }
+  .data p:nth-child(3) { font-weight: 700; margin-top: var(--space-md); color: #B5B5B5; }
+
+  @media (min-width: 720px) {
+    .canva-tag { display: block; }
+    .hero { text-align: center; }
+    .hero h1 { max-width: 18ch; margin-inline: auto; }
+    .hero .lead { margin-inline: auto; }
+    .hero-actions { grid-template-columns: auto auto; justify-content: center; }
+    .hero-actions .btn { width: auto; }
+    .usp { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .promo-list li { grid-template-columns: 1.1fr 1.5fr 0.9fr; align-items: baseline; gap: var(--space-sm); }
+    .coupon { padding: var(--space-2xl); }
+  }
+  @media (min-width: 960px) {
+    :root { --sec-pad: var(--space-4xl); }
+    .wrap { padding: 0 var(--space-xl); }
+    .hero { padding: var(--space-3xl) 0 var(--space-3xl); }
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+    .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1 · Header (CEO). Awning is part of this section in Canva: upload assets/awning.svg full width at the top. -->
+<header class="site-header">
+  <span class="canva-tag" aria-hidden="true" style="top:calc(100% + 6px)">Canva section 1 · Header</span>
+  <div class="wrap">
+    <div class="brand">
+      <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' width='200' height='200' role='img' aria-label='Mampir Studio'%3E
+  %3Ctitle%3EMampir Studio%3C/title%3E
+  %3Cg transform='translate(0 0) scale(1.0)' fill='none' stroke='%23000000' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'%3E
+    %3Cpath d='M24 28 H176 L188 64 H12 Z' fill='%23000000'/%3E
+    %3Cpath d='M12 64 a22 22 0 0 0 44 0 a22 22 0 0 0 44 0 a22 22 0 0 0 44 0 a22 22 0 0 0 44 0' fill='%23000000'/%3E
+    %3Cpath d='M34 104 V182 H166 V104'/%3E
+    %3Cpath d='M80 182 V122 H120 V182'/%3E
+    %3Cpath d='M120 122 L140 130 V176 L120 182' fill='%23000000'/%3E
+  %3C/g%3E
+%3C/svg%3E" alt="" width="44" height="44">
+      <span class="brand-name" translate="no"><b>Mampir</b> Studio</span>
+    </div>
+    <p class="slogan">Pembeli mampir, pesanan mengalir.</p>
+  </div>
+</header>
+
+<main>
+
+<!-- 2 · Hero (PM) -->
+<section class="sec hero">
+  <span class="canva-tag" aria-hidden="true" style="top:34px">Canva section 2 · Hero</span>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Jasa website untuk UMKM · oleh mahasiswa Bisnis Digital UNJ</p>
+      <h1>Katalog rapi di website, pesanan langsung masuk WhatsApp.</h1>
+      <p class="lead">Kami bikinkan web profil, web katalog, sampai toko online untuk usaha kecil. Kamu kirim foto dan daftar produk, kami yang menata sampai website-nya tayang.</p>
+      <div class="hero-actions">
+        <a class="btn" data-wa="1" data-wa-text="Halo%20Mampir%20Studio%2C%20saya%20mau%20konsultasi%20soal%20website%20untuk%20usaha%20saya." href="#langkah"><svg viewBox="0 0 48 48" fill="none" stroke="#000000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6a17 17 0 0 0-14.6 25.7L7 41l9.6-2.4A17 17 0 1 0 24 6z"/><path d="M16.5 24l5 5 10-10"/></svg>Chat via WhatsApp</a>
+        <a class="btn btn--ghost" href="#paket">Lihat Paket &amp; Harga</a>
+      </div>
+      <ul class="usp">
+        <li><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='96' height='96' fill='none' stroke='%23000000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 6a17 17 0 0 0-14.6 25.7L7 41l9.6-2.4A17 17 0 1 0 24 6z'/%3E%3Cpath d='M16.5 24l5 5 10-10'/%3E%3C/svg%3E" alt="" width="44" height="44"><div><b>Pesanan langsung masuk WhatsApp</b><span>Pembeli klik produk, chat terbuka dengan nama barang yang sudah terisi.</span></div></li>
+        <li><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='96' height='96' fill='none' stroke='%23000000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6h24v36l-4-3-4 3-4-3-4 3-4-3-4 3z'/%3E%3Cpath d='M18 15h12M18 22h12'/%3E%3Cpath d='M19 31l3 3 7-7'/%3E%3C/svg%3E" alt="" width="44" height="44"><div><b>Bayar sekali, tanpa komisi per pesanan</b><span>Kami tidak memotong hasil penjualanmu. Biaya perpanjangan kami tulis terang dari awal.</span></div></li>
+        <li><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='96' height='96' fill='none' stroke='%23000000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='13' y='5' width='22' height='38' rx='4'/%3E%3Cpath d='M21 37h6'/%3E%3Crect x='18' y='12' width='5' height='5' rx='1'/%3E%3Crect x='25' y='12' width='5' height='5' rx='1'/%3E%3Crect x='18' y='20' width='5' height='5' rx='1'/%3E%3Crect x='25' y='20' width='5' height='5' rx='1'/%3E%3C/svg%3E" alt="" width="44" height="44"><div><b>Rapi di HP, didampingi sampai tayang</b><span>Tampilan dicek di layar ponsel, dan kamu kami ajari cara mengganti foto dan harga.</span></div></li>
+      </ul>
+    </div>
+    <div class="hero-visual store">
+      <div class="awning" aria-hidden="true"></div>
+      <a class="store-link" data-wa="1" data-wa-text="Halo%20Mampir%20Studio%2C%20saya%20mau%20konsultasi%20soal%20website%20untuk%20usaha%20saya." href="#langkah"><img src="data:image/png;base64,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" alt="Contoh desain katalog toko fiktif Keripik Bu Ani di layar ponsel" width="1040" height="1640" fetchpriority="high"></a>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Marketplace strip (PM, OPTIONAL: cut first). Navy band. -->
+<section class="sec strip">
+  <span class="canva-tag" aria-hidden="true">Canva section 3 · Marketplace (opsional)</span>
+  <div class="wrap strip-grid">
+    <h2 class="h-section">Tetap jualan di marketplace. Tambah satu link milikmu sendiri.</h2>
+    <p>Sepanjang 2026, Shopee, Tokopedia, dan TikTok Shop menaikkan biaya untuk penjual. Untuk produk murah, total potongan bisa <strong>lebih dari 30%</strong> (Katadata, Mei 2026). Website sendiri jadi tempat pelanggan yang sudah kenal untuk pesan ulang lewat WhatsApp, tanpa potongan per pesanan.</p>
+  </div>
+</section>
+
+<!-- 5 · Promo BISDIG (SE). Tint background, white coupon. -->
+<section class="sec promo">
+  <span class="canva-tag" aria-hidden="true">Canva section 4 · Promo BISDIG</span>
+  <div class="wrap">
+    <div class="coupon">
+      <p class="promo-label">Promo mahasiswa</p>
+      <h2 class="h-section">Pakai kode BISDIG, hemat 10% untuk semua paket</h2>
+      <p class="body">Sebutkan kode BISDIG saat chat WhatsApp. Potongan berlaku untuk semua paket sampai 31 Desember 2026.</p>
+      <ul class="promo-list">
+        <li><span class="pn">Paket Web Profil</span><span class="pp"><span class="was">Rp1.490.000</span> → <strong>Rp1.341.000</strong></span><span class="ps small">(hemat Rp149.000)</span></li>
+        <li><span class="pn">Paket Web Katalog</span><span class="pp"><span class="was">Rp2.490.000</span> → <strong>Rp2.241.000</strong></span><span class="ps small">(hemat Rp249.000)</span></li>
+        <li><span class="pn">Paket Toko Online</span><span class="pp"><span class="was">Rp4.990.000</span> → <strong>Rp4.491.000</strong></span><span class="ps small">(hemat Rp499.000)</span></li>
+      </ul>
+      <a class="btn" style="max-width:360px" data-wa="1" data-wa-text="Halo%20Mampir%20Studio%2C%20saya%20mau%20pakai%20kode%20promo%20BISDIG.%0APaket%20pilihan%3A%20%0ANama%3A%20%0ANama%20usaha%3A%20" href="#langkah"><svg viewBox="0 0 48 48" fill="none" stroke="#000000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6a17 17 0 0 0-14.6 25.7L7 41l9.6-2.4A17 17 0 1 0 24 6z"/><path d="M16.5 24l5 5 10-10"/></svg>Pakai Kode BISDIG</a>
+      <p class="promo-note small">*Promo simulasi untuk tugas mata kuliah Web Development.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Paket & Harga (PM) -->
+<section class="sec" id="paket" style="scroll-margin-top:16px">
+  <span class="canva-tag" aria-hidden="true">Canva section 5 · Paket &amp; Harga</span>
+  <div class="wrap">
+    <div class="paket-head">
+      <h2 class="h-section">Pilih paket sesuai tahap usahamu</h2>
+      <p class="sub">Harga sekali bayar untuk tahun pertama, sudah termasuk domain, hosting, dan SSL.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <h3>Paket Web Profil</h3>
+        <p class="fit">Cocok untuk usaha yang baru mau punya alamat online.</p>
+        <p class="price"><span class="cur">Rp</span>1.490.000</p>
+        <ul class="feat">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Website 5 halaman: beranda, tentang usaha, menu/layanan, galeri, kontak</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Gratis domain .my.id, hosting, dan SSL tahun pertama</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tombol WhatsApp dan peta Google Maps</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tampilan rapi di HP dan laptop</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Revisi 2 kali · selesai 5–7 hari kerja</span></li>
+        </ul>
+        <a class="btn" data-wa="1" data-wa-text="Halo%20Mampir%20Studio%2C%20saya%20mau%20pesan%20Paket%20Web%20Profil%20%28Rp1.490.000%29.%0ANama%3A%20%0ANama%20usaha%3A%20" href="#langkah">Pesan Sekarang</a>
+        <p class="renew small">Perpanjangan mulai tahun kedua: Rp450.000/tahun</p>
+      </article>
+
+      <article class="card card--hl">
+        <p class="ribbon">REKOMENDASI KAMI</p>
+        <h3>Paket Web Katalog</h3>
+        <p class="fit">Cocok untuk usaha yang produknya banyak dan sering ditanya harga.</p>
+        <p class="price"><span class="cur">Rp</span>2.490.000</p>
+        <ul class="feat">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Semua isi Paket Web Profil, ditambah:</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Katalog produk dengan kategori dan kolom pencarian</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Kami unggahkan hingga 30 produk (foto, harga, deskripsi)</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tombol "Pesan via WhatsApp" di tiap produk, pesan sudah berisi nama barang</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Gratis domain .com atau .id tahun pertama</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Revisi 3 kali · selesai 7–10 hari kerja</span></li>
+        </ul>
+        <a class="btn" data-wa="1" data-wa-text="Halo%20Mampir%20Studio%2C%20saya%20mau%20pesan%20Paket%20Web%20Katalog%20%28Rp2.490.000%29.%0ANama%3A%20%0ANama%20usaha%3A%20" href="#langkah">Pesan Sekarang</a>
+        <p class="renew small">Perpanjangan mulai tahun kedua: Rp650.000/tahun</p>
+      </article>
+
+      <article class="card">
+        <h3>Paket Toko Online</h3>
+        <p class="fit">Cocok untuk usaha yang siap terima pembayaran langsung di website.</p>
+        <p class="price"><span class="cur">Rp</span>4.990.000</p>
+        <ul class="feat">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Semua isi Paket Web Katalog, ditambah:</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Keranjang belanja dan checkout</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pembayaran QRIS, virtual account, dan e-wallet (akun atas nama kamu)</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ongkir otomatis sesuai alamat pembeli</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Kami unggahkan hingga 100 produk + 1 sesi pelatihan kelola toko</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Garansi perbaikan bug 60 hari · selesai 14–21 hari kerja</span></li>
+        </ul>
+        <a class="btn" data-wa="1" data-wa-text="Halo%20Mampir%20Studio%2C%20saya%20mau%20pesan%20Paket%20Toko%20Online%20%28Rp4.990.000%29.%0ANama%3A%20%0ANama%20usaha%3A%20" href="#langkah">Pesan Sekarang</a>
+        <p class="renew small">Perpanjangan mulai tahun kedua: Rp1.000.000/tahun</p>
+      </article>
+    </div>
+
+    <p class="fineprint small">Pembayaran: DP 50% saat bahan dikirim, pelunasan saat website tayang. Lama pengerjaan dihitung setelah bahan (foto, daftar produk, logo) lengkap. Penyedia pembayaran di Paket Toko Online mengenakan biaya transaksinya sendiri.</p>
+  </div>
+</section>
+
+
+<!-- 6 · 3 langkah (UI/UX). In Canva: 3 orange circles with numbers, joined by a navy line. -->
+<section class="sec langkah" id="langkah" style="scroll-margin-top:16px">
+  <span class="canva-tag" aria-hidden="true">Canva section 6 · 3 Langkah</span>
+  <div class="wrap">
+    <h2 class="h-section">Pesan dalam 3 langkah mudah</h2>
+    <ol class="steps">
+      <li class="step">
+        <span class="num">1</span>
+        <div>
+          <h3>Chat dan pilih paket</h3>
+          <p>Klik "Pesan Sekarang", ceritakan usahamu, lalu pilih paket yang pas. Konsultasinya gratis.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num">2</span>
+        <div>
+          <h3>Kirim bahan dan DP</h3>
+          <p>Kirim foto produk, daftar harga, logo kalau ada, dan nomor WhatsApp usahamu. Belum punya logo? Nama usahamu sudah cukup untuk mulai.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num">3</span>
+        <div>
+          <h3>Cek hasil, website tayang</h3>
+          <p>Kamu periksa tampilannya dan minta revisi sesuai jatah paket. Setelah pelunasan, link website siap dibagikan ke pelanggan.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+
+<!-- 8 · Closing CTA (SE places, UI/UX styles as navy band). Second and last awning. -->
+<section class="sec cta">
+  <span class="canva-tag" aria-hidden="true">Canva section 7 · Closing CTA</span>
+  <div class="wrap">
+    <h2>Usahamu sudah jalan. Sekarang kasih pembeli satu link untuk mampir.</h2>
+    <a class="btn" data-wa="1" data-wa-text="Halo%20Mampir%20Studio%2C%20saya%20mau%20konsultasi%20soal%20website%20untuk%20usaha%20saya." href="#langkah"><svg viewBox="0 0 48 48" fill="none" stroke="#000000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6a17 17 0 0 0-14.6 25.7L7 41l9.6-2.4A17 17 0 1 0 24 6z"/><path d="M16.5 24l5 5 10-10"/></svg>Chat via WhatsApp</a>
+    <p>Konsultasi gratis, tanpa kewajiban.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- 9 · Footer: DATA EVALUASI (CEO). Must be the LAST section, directly above Canva's "Designed with Canva" footer. -->
+<footer class="footer" style="position:relative">
+  <span class="canva-tag" aria-hidden="true">Canva section 8 · Footer data</span>
+  <div class="wrap">
+    <p class="meta small">Mampir Studio · Proyek mata kuliah Web Development, Bisnis Digital UNJ</p>
+    <div class="data">
+      <p>DATA EVALUASI KELOMPOK WEB DEVELOPMENT</p>
+      <p>Kelas: [WebDev A]  Kelompok: [2]  Platform CMS: [Canva Website]  Tema Bisnis: [Jasa Pembuatan Katalog dan Toko Online UMKM]  Link Website: [URL hasil publish]</p>
+      <p>DAFTAR ANGGOTA KELOMPOK:</p>
+      <p>1. NIM: 1710625061 | Nama: Sharen Tina Uli Lumban Gaol | Role: CEO</p>
+      <p>2. NIM: 1710625194 | Nama: Fathiyyatun Nisa Khalis | Role: PRODUCT MANAGER</p>
+      <p>3. NIM: 1710624031 | Nama: Putra Hidayat Rangkuti | Role: PRODUCT MANAGER</p>
+      <p>4. NIM: 1710625065 | Nama: Gavin Leonard | Role: UI/UX DESIGNER</p>
+      <p>5. NIM: 1710625033 | Nama: Razan Athaillah | Role: UI/UX DESIGNER</p>
+      <p>6. NIM: 1710625145 | Nama: Raphael Benaya Damenta Sembiring | Role: SOFTWARE ENGINEER</p>
+      <p>7. NIM: 1710625137 | Nama: Maya Rianty | Role: SOFTWARE ENGINEER</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* Trial mode: WA_NUMBER is still the placeholder, so every button stays an
+     in-page link to the ordering steps. Put the real number in WA_NUMBER above
+     and each button becomes a WhatsApp link with its message pre-filled. */
+  if (!/X/.test(WA_NUMBER)) {
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      a.href = "https://wa.me/" + WA_NUMBER + "?text=" + a.getAttribute("data-wa-text");
+      a.target = "_blank"; a.rel = "noopener";
+    });
+  }
+</script>
+</body>
+</html>
